@@ -1,0 +1,88 @@
+# Plex genre rules - edit freely. Used by the plex-genres skill and apply.py.
+# apply.py enforces: allowed, max_genres, artist_overrides, keyword_overrides.
+# Everything else here is guidance for choosing genres.
+
+max_genres: 2
+
+# The only genres that may be written (case as shown is what gets written).
+allowed:
+  - Classic Rock
+  - Hard Rock
+  - Rock
+  - Alternative Rock
+  - Heavy Metal
+  - Punk
+  - Country
+  - Bluegrass
+  - Folk
+  - Blues
+  - Pop
+  - Hip Hop
+  - Soul
+  - Funk
+  - Electronic
+  - Jazz
+  - Reggae
+  - Classical
+  - Soundtrack
+  - Holiday
+  - Comedy
+
+# Preferred two-genre combos (more specific first). Use one of these when an
+# album needs two genres; other whitelisted pairs are allowed but get flagged.
+preferred_combos:
+  - Alternative Rock; Rock
+  - Classic Rock; Hard Rock
+  - Classic Rock; Rock
+  - Country; Pop
+  - Country; Rock
+  - Electronic; Pop
+  - Hard Rock; Rock
+  - Heavy Metal; Hard Rock
+  - Pop; Rock
+
+# Fixed genres for specific album artists (exact match, case-insensitive).
+# These win over anything else. Add Last.fm name collisions etc. here.
+artist_overrides:
+  Midland: Country
+  Nate Smith: Country
+  Parmalee: Country
+  Passenger: Folk; Pop
+  Sugar Ray: Alternative Rock; Rock
+  FFH: Pop
+  Little Richard: Classic Rock; Rock
+  The Big Bopper: Classic Rock; Rock
+  The Georgia Satellites: Classic Rock; Rock
+  Starland Vocal Band: Classic Rock; Pop
+
+# Album-title regexes (case-insensitive) that force a single genre.
+# Checked in order; first match wins. Artist overrides still win over these.
+keyword_overrides:
+  - pattern: 'christmas|\bxmas\b|yuletide|holiday (collection|album|hits|classics|favorites|music|songs)'
+    genre: Holiday
+  - pattern: 'soundtrack|motion picture|original.*score|\bost\b'
+    genre: Soundtrack
+
+# Genres an artist must never get.
+never:
+  Bon Jovi: [Heavy Metal]
+  Nickelback: [Heavy Metal]
+
+# How to choose (guidance, not enforced - plain text, edit freely):
+guidance: |
+  - One genre set per album; every track in the album gets the same value.
+  - Judge by the album, falling back to the artist for compilations, deluxe,
+    remaster and greatest-hits releases.
+  - Use 1 genre when one clearly fits; add a 2nd only if it is a real, common
+    description of the album.
+  - Pre-~1985 rock acts -> "Classic Rock; Rock" (heavier ones "Classic Rock; Hard Rock").
+  - Map subgenres up to the whitelist, e.g. outlaw/red dirt/americana -> Country;
+    southern rock -> Classic Rock; doo-wop/R&B/motown -> Soul; disco -> Funk;
+    synthpop/dance -> Electronic; dancehall/ska -> Reggae; swing/big band -> Jazz;
+    grunge/indie rock/post-grunge -> Alternative Rock; western swing -> Country;
+    folk metal -> Heavy Metal; Folk.
+  - Comedy acts and comedy cover bands -> Comedy.
+  - Various Artists: judge from the track artists (e.g. all-country comp -> Country);
+    movie/TV/game music albums -> Soundtrack.
+  - If you cannot identify the artist or genre with confidence, leave the album
+    blank (SKIP) and report it rather than guess. Flag lower-confidence picks.

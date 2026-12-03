@@ -1,0 +1,6 @@
+# Machine-specific and personal files
+local.yaml
+backups/
+*.tsv
+*.json
+__pycache__/
